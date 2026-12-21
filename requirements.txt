@@ -1,0 +1,6 @@
+# Windows; install torch CUDA wheel separately using official cu128 index.
+torch==2.9.1
+triton-windows>=3.5,<3.6
+numpy
+pytest
+

@@ -1,0 +1,2 @@
+gpu,n,causal,variant,bm,bn,num_warps,num_stages,kernel_name,sm_count,threads_per_program,programs,kv_tile_iterations,registers_per_thread,shared_bytes_per_program,local_bytes_per_thread,resource_occupancy_ceiling_pct,kernel_latency_ms
+NVIDIA GeForce RTX 2050,1024,True,tuned,64,64,4,3,_kernel,16,128,64,544,142,40960,0,16.666666666666668,0.07475200295448303

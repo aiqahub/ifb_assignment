@@ -1,0 +1,50 @@
+[
+  {
+    "id": "filter_gt",
+    "question": "Show the name and salary of employees whose salary is greater than 50000, ordered by employee ID.",
+    "expected_sql": "SELECT name, salary FROM employees WHERE salary > 50000 ORDER BY employee_id;",
+    "expected_rows": [["Asha", 75000], ["Meera", 62000], ["Neha", 90000], ["Arjun", 55000]]
+  },
+  {
+    "id": "join_department",
+    "question": "List the names of employees in the Engineering department, ordered by employee ID.",
+    "expected_sql": "SELECT e.name FROM employees AS e JOIN departments AS d ON e.department_id = d.department_id WHERE d.department_name = 'Engineering' ORDER BY e.employee_id;",
+    "expected_rows": [["Asha"], ["Ravi"], ["Neha"]]
+  },
+  {
+    "id": "count_filtered",
+    "question": "How many employees earn more than 50000?",
+    "expected_sql": "SELECT COUNT(*) FROM employees WHERE salary > 50000;",
+    "expected_rows": [[4]]
+  },
+  {
+    "id": "average_finance",
+    "question": "What is the average monthly salary of employees in the Finance department?",
+    "expected_sql": "SELECT AVG(e.salary) FROM employees AS e JOIN departments AS d ON e.department_id = d.department_id WHERE d.department_name = 'Finance';",
+    "expected_rows": [[58500.0]]
+  },
+  {
+    "id": "all_department_counts",
+    "question": "Show each department name and its employee count, including departments with no employees, ordered by department ID.",
+    "expected_sql": "SELECT d.department_name, COUNT(e.employee_id) FROM departments AS d LEFT JOIN employees AS e ON e.department_id = d.department_id GROUP BY d.department_id, d.department_name ORDER BY d.department_id;",
+    "expected_rows": [["Engineering", 3], ["Finance", 2], ["HR", 1], ["Sales", 0]]
+  },
+  {
+    "id": "highest_salary",
+    "question": "Return the name and salary of the highest-paid employee. If salaries tie, choose the smallest employee ID.",
+    "expected_sql": "SELECT name, salary FROM employees ORDER BY salary DESC, employee_id ASC LIMIT 1;",
+    "expected_rows": [["Neha", 90000]]
+  },
+  {
+    "id": "group_having",
+    "question": "List the departments that have at least two employees, ordered by department ID.",
+    "expected_sql": "SELECT d.department_name FROM departments AS d JOIN employees AS e ON e.department_id = d.department_id GROUP BY d.department_id, d.department_name HAVING COUNT(e.employee_id) >= 2 ORDER BY d.department_id;",
+    "expected_rows": [["Engineering"], ["Finance"]]
+  },
+  {
+    "id": "inclusive_range",
+    "question": "Show names and salaries between 50000 and 60000 inclusive, ordered by employee ID.",
+    "expected_sql": "SELECT name, salary FROM employees WHERE salary BETWEEN 50000 AND 60000 ORDER BY employee_id;",
+    "expected_rows": [["Ravi", 50000], ["Arjun", 55000]]
+  }
+]

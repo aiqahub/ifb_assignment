@@ -1,0 +1,2 @@
+# Keep the existing torch 2.9.1+cu128 and Triton environment.
+transformers==4.57.1
